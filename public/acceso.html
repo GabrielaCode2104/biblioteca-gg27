@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso del bibliotecario — Biblioteca Comunitaria GG27</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="module" src="js/acceso.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="index.html">Biblioteca Comunitaria GG27</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="principal-centrado">
+    <section class="tarjeta-formulario tarjeta-estrecha" aria-labelledby="titulo">
+      <div class="encabezado-tarjeta">
+        <h1 id="titulo">Acceso del bibliotecario</h1>
+        <p class="ayuda">Ingresa tu usuario y tu contraseña para gestionar el catálogo, registrar libros y administrar préstamos.</p>
+      </div>
+
+      <form class="formulario-compacto" id="formulario" novalidate>
+        <div aria-live="polite">
+          <div class="aviso" id="aviso" hidden></div>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="usuario">Usuario</label>
+          <input class="campo" id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+        </div>
+
+        <div class="campo-formulario">
+          <label for="password">Contraseña</label>
+          <div class="campo-con-boton">
+            <input class="campo" id="password" name="password" type="password" autocomplete="current-password">
+            <button class="boton-mostrar" id="mostrar-password" type="button" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button>
+          </div>
+        </div>
+
+        <button class="boton boton-primario boton-completo" type="submit" id="enviar">Ingresar</button>
+
+        <div class="enlaces-tarjeta">
+          <a class="enlace" href="registro.html">Crear cuenta</a>
+          <a class="enlace" href="index.html">Volver al catálogo</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor"><p>Biblioteca Comunitaria GG27</p></div>
+  </footer>
+</body>
+</html>

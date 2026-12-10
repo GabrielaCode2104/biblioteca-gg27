@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Préstamos y devoluciones — Biblioteca Comunitaria GG27</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="module" src="js/menu.js"></script>
+  <script type="module" src="js/prestamos.js"></script>
+</head>
+<body data-pagina="prestamos" data-requiere-sesion>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="index.html">Biblioteca Comunitaria GG27</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor principal">
+    <section class="encabezado-pagina">
+      <h1>Préstamos y devoluciones</h1>
+      <p class="introduccion">Registra nuevos préstamos para los lectores de la comunidad y gestiona la devolución de los ejemplares en circulación.</p>
+    </section>
+
+    <section class="panel panel-ancho" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Registrar un préstamo</h2>
+      <form class="formulario-prestamo" id="formulario" novalidate>
+        <div class="campo-formulario campo-libro">
+          <label for="libro">Libro</label>
+          <select class="campo" id="libro" name="libro" aria-describedby="error-libro">
+            <option value="">Cargando libros…</option>
+          </select>
+          <p class="error-campo" id="error-libro" hidden></p>
+        </div>
+
+        <div class="campo-formulario campo-lector">
+          <label for="lector">Nombre del lector</label>
+          <input class="campo" id="lector" name="lector" type="text" autocomplete="off" aria-describedby="error-lector">
+          <p class="error-campo" id="error-lector" hidden></p>
+        </div>
+
+        <div class="campo-formulario campo-cantidad">
+          <label for="cantidad">Cantidad</label>
+          <input class="campo campo-centrado" id="cantidad" name="cantidad" type="number" min="1" step="1" value="1" inputmode="numeric" aria-describedby="error-cantidad">
+          <p class="error-campo" id="error-cantidad" hidden></p>
+        </div>
+
+        <div class="campo-enviar">
+          <button class="boton boton-primario boton-completo" type="submit" id="enviar">Registrar préstamo</button>
+        </div>
+      </form>
+      <div aria-live="polite">
+        <div class="aviso aviso-separado" id="aviso" hidden></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-activos">
+      <div class="encabezado-lista">
+        <h2 id="titulo-activos">Préstamos activos</h2>
+        <p class="contador" id="contador" hidden></p>
+      </div>
+
+      <div aria-live="polite">
+        <div class="aviso aviso-separado" id="aviso-tabla" hidden></div>
+      </div>
+
+      <div class="panel-tabla">
+        <div class="estado" id="estado" role="status">Cargando préstamos…</div>
+        <div class="tabla-scroll" id="contenedor-tabla" role="region" aria-label="Tabla de préstamos activos" tabindex="0" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Libro</th>
+                <th scope="col">Lector</th>
+                <th scope="col" class="centrado">Cantidad</th>
+                <th scope="col">Fecha de préstamo</th>
+                <th scope="col">Registrado por</th>
+                <th scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor"><p>Biblioteca Comunitaria GG27</p></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de libros — Biblioteca Comunitaria GG27</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="module" src="js/menu.js"></script>
+  <script type="module" src="js/catalogo.js"></script>
+</head>
+<body data-pagina="catalogo">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <div class="cabecera-izquierda">
+        <a class="marca" href="index.html">Biblioteca Comunitaria GG27</a>
+        <nav class="navegacion" aria-label="Navegación principal">
+          <a href="index.html" aria-current="page">Catálogo</a>
+          <a href="disponibilidad.html">Disponibilidad</a>
+        </nav>
+      </div>
+      <a class="boton boton-contorno" href="acceso.html">Acceso bibliotecario</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor principal">
+    <section class="encabezado-pagina">
+      <h1>Catálogo de libros</h1>
+      <p class="introduccion">Consulta la colección disponible, verifica la disponibilidad de ejemplares y explora los títulos de nuestra biblioteca.</p>
+    </section>
+
+    <section class="tarjetas" aria-label="Resumen del catálogo">
+      <div class="tarjeta">
+        <p class="tarjeta-etiqueta">Total de títulos</p>
+        <p class="tarjeta-valor" id="resumen-titulos">—</p>
+      </div>
+      <div class="tarjeta">
+        <p class="tarjeta-etiqueta">Ejemplares prestados</p>
+        <p class="tarjeta-valor" id="resumen-prestados">—</p>
+      </div>
+      <div class="tarjeta">
+        <p class="tarjeta-etiqueta">Ejemplares disponibles</p>
+        <p class="tarjeta-valor" id="resumen-disponibles">—</p>
+      </div>
+    </section>
+
+    <section aria-label="Buscador de libros">
+      <form class="busqueda" id="form-busqueda" role="search">
+        <label class="sr-only" for="busqueda">Buscar por título o autor</label>
+        <input class="campo" id="busqueda" name="q" type="search" placeholder="Buscar por título o autor..." autocomplete="off">
+        <button class="boton boton-primario" type="submit">Buscar</button>
+      </form>
+    </section>
+
+    <section class="panel-tabla" aria-label="Listado de libros">
+      <div class="estado" id="estado" role="status">Cargando catálogo…</div>
+      <div class="tabla-scroll" id="contenedor-tabla" role="region" aria-label="Tabla de libros" tabindex="0" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Título</th>
+              <th scope="col">Autor</th>
+              <th scope="col" class="centrado">Ejemplares</th>
+              <th scope="col" class="centrado">Prestados</th>
+              <th scope="col">Disponibles</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor"><p>Biblioteca Comunitaria GG27</p></div>
+  </footer>
+</body>
+</html>

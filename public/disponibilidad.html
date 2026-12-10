@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultar disponibilidad — Biblioteca Comunitaria GG27</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="module" src="js/menu.js"></script>
+  <script type="module" src="js/disponibilidad.js"></script>
+</head>
+<body data-pagina="disponibilidad">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <div class="cabecera-izquierda">
+        <a class="marca" href="index.html">Biblioteca Comunitaria GG27</a>
+        <nav class="navegacion" aria-label="Navegación principal">
+          <a href="index.html">Catálogo</a>
+          <a href="disponibilidad.html" aria-current="page">Disponibilidad</a>
+        </nav>
+      </div>
+      <a class="boton boton-contorno" href="acceso.html">Acceso bibliotecario</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor principal principal-angosto">
+    <div class="encabezado-centrado">
+      <h1>Consultar disponibilidad</h1>
+      <p class="introduccion">Consulta el estado del acervo y verifica si hay ejemplares suficientes para tu solicitud.</p>
+    </div>
+
+    <section class="simulador" aria-labelledby="titulo-formulario">
+      <h2 class="sr-only" id="titulo-formulario">Formulario de consulta de disponibilidad</h2>
+
+      <div class="estado" id="estado" role="status">Cargando libros…</div>
+
+      <form class="formulario" id="formulario" novalidate hidden>
+        <div class="grupo-campo">
+          <label for="libro">Selecciona un libro del catálogo</label>
+          <select class="campo" id="libro" name="libro"></select>
+        </div>
+
+        <div class="detalle">
+          <div>
+            <span class="detalle-etiqueta">Autor</span>
+            <p class="detalle-valor" id="autor"></p>
+          </div>
+          <div>
+            <span class="detalle-etiqueta">Ejemplares en sala</span>
+            <p class="detalle-valor detalle-valor-fuerte" id="existencias"></p>
+          </div>
+        </div>
+
+        <div class="fila-cantidad">
+          <div class="grupo-campo">
+            <label for="cantidad">Cantidad a solicitar</label>
+            <div class="cantidad">
+              <button class="boton boton-secundario boton-paso" type="button" id="menos" aria-label="Disminuir cantidad">−</button>
+              <input class="campo" id="cantidad" name="cantidad" type="number" min="1" step="1" value="1" inputmode="numeric" aria-describedby="error-cantidad">
+              <button class="boton boton-secundario boton-paso" type="button" id="mas" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <p class="error-campo" id="error-cantidad" hidden></p>
+          </div>
+          <button class="boton boton-primario boton-grande" type="submit" id="verificar">Verificar disponibilidad</button>
+        </div>
+      </form>
+
+      <div aria-live="polite" id="zona-resultado">
+        <div class="resultado" id="resultado" hidden>
+          <h3 id="resultado-titulo"></h3>
+          <p id="resultado-mensaje"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor"><p>Biblioteca Comunitaria GG27</p></div>
+  </footer>
+</body>
+</html>

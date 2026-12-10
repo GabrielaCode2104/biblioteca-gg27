@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar libro nuevo — Biblioteca Comunitaria GG27</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="module" src="js/menu.js"></script>
+  <script type="module" src="js/nuevo-libro.js"></script>
+</head>
+<body data-pagina="nuevo-libro" data-requiere-sesion>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="index.html">Biblioteca Comunitaria GG27</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor principal principal-medio">
+    <div class="encabezado-pagina">
+      <p class="insignia-seccion">Gestión de acervo</p>
+      <h1>Registrar libro nuevo</h1>
+      <p class="introduccion">Completa los datos bibliográficos para incorporar un nuevo título al catálogo de la biblioteca.</p>
+    </div>
+
+    <section class="tarjeta-formulario tarjeta-ancha" aria-labelledby="titulo-formulario">
+      <h2 class="sr-only" id="titulo-formulario">Datos del libro</h2>
+      <form class="formulario-compacto formulario-amplio" id="formulario" novalidate>
+        <div class="campo-formulario">
+          <label for="codigo">Código <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input class="campo" id="codigo" name="codigo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-required="true" aria-describedby="ayuda-codigo error-codigo">
+          <p class="ayuda" id="ayuda-codigo">Campo obligatorio. Tres letras mayúsculas, un guion y tres dígitos, por ejemplo LIT-001.</p>
+          <p class="error-campo" id="error-codigo" hidden></p>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="titulo">Título <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input class="campo" id="titulo" name="titulo" type="text" autocomplete="off" aria-required="true" aria-describedby="ayuda-titulo error-titulo">
+          <p class="ayuda" id="ayuda-titulo">Campo obligatorio. Hasta 150 caracteres.</p>
+          <p class="error-campo" id="error-titulo" hidden></p>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="autor">Autor <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input class="campo" id="autor" name="autor" type="text" autocomplete="off" aria-required="true" aria-describedby="ayuda-autor error-autor">
+          <p class="ayuda" id="ayuda-autor">Campo obligatorio. Hasta 100 caracteres.</p>
+          <p class="error-campo" id="error-autor" hidden></p>
+        </div>
+
+        <div class="campo-formulario campo-corto">
+          <label for="ejemplares">Cantidad de ejemplares <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input class="campo" id="ejemplares" name="ejemplares" type="number" min="1" max="999" step="1" inputmode="numeric" aria-required="true" aria-describedby="ayuda-ejemplares error-ejemplares">
+          <p class="ayuda" id="ayuda-ejemplares">Campo obligatorio. Un número entero de 1 a 999.</p>
+          <p class="error-campo" id="error-ejemplares" hidden></p>
+        </div>
+
+        <div aria-live="polite">
+          <div class="aviso" id="aviso" hidden></div>
+        </div>
+
+        <div class="acciones-formulario">
+          <button class="boton boton-primario" type="submit" id="enviar">Guardar libro</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor"><p>Biblioteca Comunitaria GG27</p></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta de bibliotecario — Biblioteca Comunitaria GG27</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="module" src="js/registro.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="index.html">Biblioteca Comunitaria GG27</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="principal-centrado">
+    <section class="tarjeta-formulario" aria-labelledby="titulo">
+      <div class="encabezado-tarjeta">
+        <h1 id="titulo">Crear cuenta de bibliotecario</h1>
+        <p class="ayuda">Regístrate para gestionar el catálogo y los préstamos de la biblioteca.</p>
+      </div>
+
+      <form class="formulario-compacto" id="formulario" novalidate>
+        <div aria-live="polite">
+          <div class="aviso" id="aviso" hidden></div>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="nombre">Nombre completo</label>
+          <input class="campo" id="nombre" name="nombre" type="text" autocomplete="name" aria-describedby="error-nombre">
+          <p class="error-campo" id="error-nombre" hidden></p>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="usuario">Usuario</label>
+          <input class="campo" id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="ayuda-usuario error-usuario">
+          <p class="ayuda" id="ayuda-usuario">De 4 a 30 caracteres: letras minúsculas, números, punto o guion bajo.</p>
+          <p class="error-campo" id="error-usuario" hidden></p>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="password">Contraseña</label>
+          <div class="campo-con-boton">
+            <input class="campo" id="password" name="password" type="password" autocomplete="new-password" aria-describedby="requisitos error-password">
+            <button class="boton-mostrar" id="mostrar-password" type="button" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button>
+          </div>
+          <ul class="requisitos" id="requisitos">
+            <li data-requisito="longitud"><span class="requisito-marca" aria-hidden="true">○</span> Entre 8 y 72 caracteres<span class="sr-only"> (pendiente)</span></li>
+            <li data-requisito="letra"><span class="requisito-marca" aria-hidden="true">○</span> Al menos una letra<span class="sr-only"> (pendiente)</span></li>
+            <li data-requisito="numero"><span class="requisito-marca" aria-hidden="true">○</span> Al menos un número<span class="sr-only"> (pendiente)</span></li>
+          </ul>
+          <p class="error-campo" id="error-password" hidden></p>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="confirmacion">Confirmar contraseña</label>
+          <input class="campo" id="confirmacion" name="confirmacion" type="password" autocomplete="new-password" aria-describedby="error-confirmacion">
+          <p class="error-campo" id="error-confirmacion" hidden></p>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="codigo">Código de registro de la biblioteca</label>
+          <input class="campo" id="codigo" name="codigo" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="ayuda-codigo error-codigo">
+          <p class="ayuda" id="ayuda-codigo">Código entregado por la biblioteca</p>
+          <p class="error-campo" id="error-codigo" hidden></p>
+        </div>
+
+        <button class="boton boton-primario boton-completo" type="submit" id="enviar">Crear cuenta</button>
+      </form>
+
+      <p class="pie-tarjeta"><a class="enlace" href="acceso.html">Ya tengo cuenta</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor"><p>Biblioteca Comunitaria GG27</p></div>
+  </footer>
+</body>
+</html>

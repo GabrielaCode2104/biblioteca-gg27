@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Biblioteca Comunitaria GG27">
+  <rect width="64" height="64" rx="12" fill="#5f3617"/>
+  <path d="M10 16c8-3 16-2 22 3v31c-6-5-14-6-22-3z" fill="#fff8e7"/>
+  <path d="M54 16c-8-3-16-2-22 3v31c6-5 14-6 22-3z" fill="#e9d9b8"/>
+</svg>
